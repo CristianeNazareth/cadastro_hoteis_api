@@ -8,6 +8,7 @@ from resources.hotel import Hoteis, Hotel
 from resources.usuario import User, UserConfirm, UserLogin, UserRegister, UserLogout
 from resources.site import Site, Sites
 from flask_jwt_extended import JWTManager
+from sql_alchemy import banco
 
 
 app = Flask(__name__)
@@ -16,6 +17,7 @@ app.config['SQLAlchemy_TRACK_MODIFICATIONS'] = False
 app.config['JWT_SECRET_KEY'] = 'DontTellAnyone'
 app.config['JWT_BLACKLIST_ENABLED'] = True
 
+banco.init_app(app) #iniciando o db
 api = Api(app)
 jwt = JWTManager(app)
 
